@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Royal Journal</title>
+<meta name="claude:search" content="A personal habit journal in burgundy, gold and cream. Tick daily habits and add a pearl to a necklace for each complete day.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6efe6;--card:#fffaf3;--ink:#3b1c23;--soft:#80636a;--wine:#6e1b2e;--on:#fff7ea;--gold:#b08d45;--line:#e4d3b8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#241016;--card:#32171f;--ink:#f7e9dc;--soft:#c5a8a8;--wine:#8d2a41;--gold:#d5b46a;--line:#5a3540}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#241016;--card:#32171f;--ink:#f7e9dc;--soft:#c5a8a8;--wine:#8d2a41;--gold:#d5b46a;--line:#5a3540}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,sans-serif}
+main{max-width:480px;margin:auto;padding:16px 16px 96px}
+h1,h2{font-family:"Cormorant Garamond",serif;margin:0;line-height:1.2}
+h1{font-size:2rem}h2{font-size:1.4rem;margin:24px 0 8px}
+p{margin:4px 0;color:var(--soft)}
+.hero{background:var(--wine);color:var(--on);border:1px solid #d5b46a;outline:4px solid var(--wine);border-radius:18px;padding:16px;margin:16px 4px;text-align:center}
+.hero p{color:var(--on)}
+.streakrow{display:flex;justify-content:center;align-items:center;gap:24px;margin:8px 0}
+.streakrow svg{width:144px}
+#num{font:700 4.5rem/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;padding:4px 4px 4px 12px}
+.row label{flex:1;display:flex;gap:12px;align-items:center;min-height:48px;overflow-wrap:anywhere}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--wine);flex:none}
+input:checked+span{text-decoration:line-through;color:var(--soft)}
+button,input[type=text]{font:inherit;min-height:44px;border-radius:12px;border:1px solid var(--line)}
+input[type=date]{font:inherit;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px;flex:1;min-width:0}
+#addtask{flex-wrap:wrap}#addtask input[type=text]{flex-basis:100%;min-height:44px}
+input[type=text]{flex:1;min-width:0;padding:0 12px;background:var(--card);color:var(--ink)}
+.btn{background:var(--wine);color:var(--on);border-color:var(--gold);padding:0 20px;font-weight:700}
+.x{background:none;border:0;color:var(--soft);width:44px}
+form{display:flex;gap:8px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:2px solid var(--gold);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;border-radius:0;background:none;color:var(--soft);font-size:.7rem;min-height:60px}
+nav button b{display:block;font-size:1.2rem;line-height:1.2}
+nav button[aria-current]{color:var(--ink);font-weight:700;box-shadow:inset 0 3px var(--wine)}
+:focus-visible{outline:3px solid var(--gold)}
+input[type=password]{flex:1;min-width:0;padding:0 12px;background:var(--card);color:var(--ink);font:inherit;min-height:44px;border-radius:12px;border:1px solid var(--line)}
+#login{flex-direction:column;margin-bottom:8px}
+textarea{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+#addmem,#addcap{flex-direction:column;margin-bottom:12px}
+#moods{display:flex;gap:8px;margin-bottom:8px}#moods button{flex:1;font-size:1.5rem;background:var(--card)}#moods button[aria-pressed=true]{border-color:var(--wine);box-shadow:inset 0 0 0 2px var(--wine)}
+.row span.t{white-space:pre-wrap;flex:1;padding:8px 0;overflow-wrap:anywhere}
+input[type=file]{font:inherit;color:var(--soft);max-width:100%}
+select{font:inherit;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px;flex:1;min-width:0}
+#addgoal{flex-wrap:wrap;margin-bottom:12px}#addgoal input[type=text]{flex-basis:100%}
+details.area{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;padding:4px 12px}details.area summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}details.area .row{background:none;border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+.rt{display:flex;align-items:center;gap:6px;margin-bottom:6px}.rt span{flex:1}.rt button{width:40px;min-height:40px;padding:0;background:var(--card);color:var(--ink)}.rt button[aria-pressed=true]{background:var(--wine);color:var(--on);border-color:var(--gold)}.t img{display:block;max-width:100%;border-radius:10px;margin-top:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;overflow-wrap:anywhere}.stat b{display:block;font:700 2rem/1.1 "Cormorant Garamond",serif;color:var(--ink)}
+#bars{display:flex;gap:4px;height:130px;margin-bottom:8px}#bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:.7rem;color:var(--soft)}#bars i{display:block;background:var(--wine);border:1px solid var(--gold);border-radius:6px 6px 0 0;min-height:3px}#inn .btn,#login .btn{margin:4px 8px 4px 0}
+</style></head><body>
+<main>
+<section id="today">
+<h1 id="hello"></h1><p id="date"></p>
+<div class="hero"><h2 style="margin:0">Pearl Streak</h2><div class="streakrow"><svg viewBox="-12 -22 144 154" aria-hidden="true"><defs><radialGradient id="p" cx=".36" cy=".3" r=".75"><stop stop-color="#fff"/><stop offset=".45" stop-color="#f8ece4"/><stop offset=".75" stop-color="#e6c9cc"/><stop offset="1" stop-color="#b9a3b4"/></radialGradient></defs><circle cx="60" cy="60" r="52" fill="url(#p)" stroke="#d5b46a" stroke-width="2"/><ellipse cx="43" cy="37" rx="14" ry="9" transform="rotate(-35 43 37)" fill="#fff" opacity=".9"/><path d="M38 94Q70 108 96 78" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/><g id="deco"></g></svg><span id="num"></span></div><p id="streak"></p></div>
+<h2>Today’s habits</h2><p id="count"></p><div id="list"></div>
+<form id="add"><input type="text" id="name" placeholder="New habit" aria-label="New habit" maxlength="60"><button class="btn">Add</button></form>
+<div id="due"></div>
+</section>
+<section id="habits" hidden><h1>Habits and tasks</h1>
+<h2>Tasks</h2><form id="addtask"><input type="text" id="task" placeholder="New task" aria-label="New task" maxlength="80"><input type="date" id="when" aria-label="Due date"><button class="btn">Add task</button></form><p></p><div id="tasks"></div>
+<h2>Last 7 days</h2><div id="week"></div>
+</section>
+<section id="goals" hidden><h1>Goals</h1><p>Your 8 life areas. Tap an area to see its goals.</p>
+<form id="addgoal"><select id="ga" aria-label="Area"></select><select id="gl" aria-label="Type"><option value="Y">Yearly</option><option value="M">Monthly</option><option value="W">Weekly</option><option value="D">Daily</option></select><input type="text" id="gt" placeholder="New goal" maxlength="80" aria-label="Goal" required><button class="btn">Add goal</button></form>
+<div id="areas"></div>
+<h2>Monthly review</h2><p id="rm"></p><div id="rate"></div>
+<textarea id="rn" rows="3" maxlength="300" placeholder="How was this month?" aria-label="Review note"></textarea><p>Saved automatically.</p></section>
+<section id="prog" hidden><h1>Progress</h1>
+<div class="stats" id="stats"></div>
+<h2>Royal Report</h2><p id="rep"></p>
+<h2>Last 14 days</h2><div id="bars" role="img" aria-label="Bar chart of habits done each day"></div>
+<h2>Rewards</h2><div class="stats" id="badges"></div></section>
+<section id="mem" hidden><h1>Memories</h1>
+<h2>Today I loved…</h2><div id="moods" role="group" aria-label="Mood"></div>
+<form id="addmem"><textarea id="mt" rows="3" maxlength="300" required placeholder="A little thing I loved today" aria-label="Memory"></textarea><input type="file" id="mp" accept="image/*" aria-label="Add photo"><p id="ms" role="status"></p><button class="btn">Save memory</button></form><div id="mems"></div>
+<h2>Time Capsule</h2><p>Write a letter to your future self. It stays closed until the date you choose.</p>
+<form id="addcap"><textarea id="ct" rows="4" maxlength="1000" required placeholder="Dear future me…" aria-label="Letter"></textarea><input type="date" id="cd" required aria-label="Open on"><button class="btn">Seal letter</button></form><div id="caps"></div></section>
+<section id="me" hidden><h1>Me</h1>
+<div id="out"><p>Sign in to keep your journal safe and use it on all your devices.</p>
+<form id="login"><input type="text" id="em" inputmode="email" autocomplete="email" placeholder="Email" aria-label="Email"><input type="password" id="pw" autocomplete="current-password" placeholder="Password (6+ characters)" aria-label="Password"><div><button class="btn">Sign in</button><button type="button" class="btn" id="up">Create account</button></div></form></div>
+<div id="inn" hidden><p id="who"></p><button class="btn" id="now">Sync now</button><button class="btn" id="bye">Sign out</button></div>
+<p id="sync" role="status"></p>
+<h2>Reminders</h2><p id="rs"></p><button class="btn" id="rb" hidden>Turn on reminders</button>
+<h2>Backup</h2><p>Save a copy of your journal on your phone. Photos stay safe in your account.</p>
+<button class="btn" id="bk" type="button">Download backup</button><button class="btn" id="rst" type="button">Restore backup</button><input type="file" id="rf" accept=".json,application/json" hidden><p id="bs" role="status"></p>
+<h2>Install</h2><p>Android: Chrome menu ⋮, then Add to Home screen.<br>iPhone: Safari Share button, then Add to Home Screen.<br>Laptop: install icon in the address bar.</p></section>
+<section id="soon" hidden><h1 id="title"></h1><p id="note"></p></section>
+</main>
+<nav></nav>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(async OneSignal=>{await OneSignal.init({appId:"b59d4b07-3861-44bf-ac7f-91a31cc3e2da",safari_web_id:"web.onesignal.auto.2b467c5d-2ccd-4e09-a57b-cb7ab9efd0c0",serviceWorkerPath:"/royal-journal/push/onesignal/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/royal-journal/push/onesignal/"},notifyButton:{enable:false}});window.OS=OneSignal;try{const u=JSON.parse(localStorage.getItem('royal-auth'));if(u&&u.uid)OneSignal.login(u.uid)}catch(e){}rem()});</script>
+<script>
+const $=id=>document.getElementById(id), KEY='royal-journal-v1';
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+let s={habits:[{id:1,n:'Drink water'},{id:2,n:'Read 10 minutes'},{id:3,n:'Practice English'}],done:{},pearls:{}};
+try{s=JSON.parse(localStorage.getItem(KEY))||s}catch(e){}
+const SB='https://ywswjimumscjulczzvvi.supabase.co',PK='sb_publishable_x5Z5WAAnGH8GZ9bW3an0Og_sn5H5HDE';
+let au=null,tm;try{au=JSON.parse(localStorage.getItem('royal-auth'))}catch(e){}
+const save=()=>{s.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
+ if(au){clearTimeout(tm);tm=setTimeout(()=>push().then(()=>say('Synced ✓')).catch(()=>say('Not synced yet. Will retry.')),1500)}};
+const say=t=>{$('sync').textContent=t};
+async function api(path,o={},auth){const h={apikey:PK,'Content-Type':'application/json',...(o.h||{})};
+ if(auth){await fresh();h.Authorization='Bearer '+au.access}
+ const r=await fetch(SB+path,{method:o.m||'GET',headers:h,body:o.b?JSON.stringify(o.b):undefined});
+ const j=await r.json().catch(()=>null);
+ if(!r.ok)throw new Error((j&&(j.msg||j.message||j.error_description))||'Something went wrong');return j}
+function setAu(j){au={access:j.access_token,refresh:j.refresh_token,exp:j.expires_at||Math.floor(Date.now()/1000)+j.expires_in,email:j.user?j.user.email:au.email,uid:j.user?j.user.id:au.uid};localStorage.setItem('royal-auth',JSON.stringify(au))}
+async function fresh(){if(au.exp-60>Date.now()/1000)return;setAu(await api('/auth/v1/token?grant_type=refresh_token',{m:'POST',b:{refresh_token:au.refresh}}))}
+async function push(){if(!au)return;await api('/rest/v1/journal',{m:'POST',h:{Prefer:'resolution=merge-duplicates,return=minimal'},b:{user_id:au.uid,data:s,updated_at:new Date().toISOString()}},true)}
+async function pull(){if(!au)return;try{const r=await api('/rest/v1/journal?select=data',{},true),c=r[0]&&r[0].data;
+ if(c&&c.habits&&(c.t||0)>(s.t||0)){s=c;localStorage.setItem(KEY,JSON.stringify(s))}else await push();
+ say('Synced ✓');draw()}catch(e){say(e.message==='Failed to fetch'?'No connection.':e.message)}}
+function meDraw(){$('out').hidden=!!au;$('inn').hidden=!au;if(au)$('who').textContent='Signed in as '+au.email}
+async function go(p){const em=$('em').value.trim(),pw=$('pw').value;
+ if(!em||pw.length<6){say('Enter your email and a password of 6+ characters.');return}
+ say('Please wait...');
+ try{const j=await api(p,{m:'POST',b:{email:em,password:pw}});
+  if(!j.access_token){say('Check your email, tap the confirm link, then sign in.');return}
+  setAu(j);if(window.OS)OS.login(au.uid);$('pw').value='';meDraw();await pull()}
+ catch(e){say(e.message==='Failed to fetch'?'Cannot connect. Open the journal from your own web address, not from the preview.':e.message)}}
+$('login').onsubmit=e=>{e.preventDefault();go('/auth/v1/token?grant_type=password')};
+$('up').onclick=()=>go('/auth/v1/signup');
+$('now').onclick=pull;
+function rem(){if(!window.OS||!('Notification' in window)){$('rs').textContent='Reminders are not available here.';return}const on=OS.Notifications.permission,bl=Notification.permission==='denied';$('rs').textContent=on?'Reminders are on ✓':bl?'Notifications are blocked in your browser settings.':'Reminders are off.';$('rb').hidden=on||bl}
+$('rb').onclick=async()=>{if(window.OS){await OS.Notifications.requestPermission();rem()}};
+$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.download='royal-journal-backup-'+iso()+'.json';a.click();$('bs').textContent='Backup downloaded.'};
+$('rst').onclick=()=>$('rf').click();
+$('rf').onchange=async()=>{const f=$('rf').files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o||!Array.isArray(o.habits))throw 0;
+ if(!confirm('Replace everything in your journal with this backup?'))return;
+ s=o;save();draw();$('bs').textContent='Backup restored.'}catch(e){$('bs').textContent='This file is not a Royal Journal backup.'}$('rf').value=''};
+$('bye').onclick=()=>{localStorage.removeItem('royal-auth');localStorage.removeItem(KEY);location.reload()};
+function mark(){const t=day(),d=s.done[t]||[];
+ if(s.habits.length&&s.habits.every(h=>d.includes(h.id)))s.pearls[t]=1;else delete s.pearls[t]}
+function draw(){
+ const t=day(),d=s.done[t]||[];
+ $('list').textContent='';
+ s.habits.forEach(h=>{const r=document.createElement('div');r.className='row';
+  r.innerHTML='<label><input type="checkbox"><span></span></label><button class="x">✕</button>';
+  const c=r.querySelector('input'),x=r.querySelector('button');
+  r.querySelector('span').textContent=h.n;c.checked=d.includes(h.id);x.setAttribute('aria-label','Remove '+h.n);
+  c.onchange=()=>{s.done[t]=c.checked?[...d,h.id]:d.filter(i=>i!==h.id);mark();save();draw()};
+  x.onclick=()=>{if(!x.dataset.sure){x.dataset.sure=1;x.textContent='Sure?';return}
+   s.habits=s.habits.filter(a=>a.id!==h.id);mark();save();draw()};
+  $('list').append(r)});
+ $('count').textContent=s.habits.length?s.habits.filter(h=>d.includes(h.id)).length+' of '+s.habits.length+' done':'Add your first habit below.';
+ let n=0;for(let i=s.pearls[t]?0:1;s.pearls[day(i)];i++)n++;
+ const total=Object.keys(s.pearls).length;
+ $('num').textContent=n;
+ look();
+ drawTasks();
+ drawMem();
+ drawProg();
+ drawGoals();
+ $('streak').textContent=(n===1?'day':'days')+' in a row. '+total+(total===1?' pearl':' pearls')+' in total.';
+}
+function look(){
+ let best=0,run=0,prev=0;
+ Object.keys(s.pearls).map(k=>{const [y,m,d]=k.split('-');return Date.UTC(y,m-1,d)/864e5}).sort((a,b)=>a-b).forEach(v=>{run=v===prev+1?run+1:1;prev=v;best=Math.max(best,run)});
+ const L=[3,7,14,21,30,50,75,100,150,200,250,300,365].filter(m=>best>=m).length;
+ const C=[['#f8ece4','#e6c9cc','#b9a3b4'],['#ffe3ea','#f2a9bd','#c46b8a'],['#fff0c9','#e8c56a','#a97f2c'],['#e3f1ff','#a9c8ee','#6d7fc0'],['#eee2ff','#bda0e6','#72529f'],['#dcfff1','#8fd6c0','#3f8f86'],['#ffd9d0','#c8485f','#6e1b2e']][Math.ceil(L/2)];
+ document.querySelectorAll('#p stop').forEach((e,i)=>{if(i)e.setAttribute('stop-color',C[i-1])});
+ const t=(x,y,c,z)=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle" fill="${c}">`;
+ const g='#ffe3a3';
+ let a='';
+ if(L>1)a+=t(8,18,g,18)+'✦</text>'+t(114,104,g,14)+'✦</text>';
+ if(L>3)a+='<circle cx="60" cy="60" r="59" fill="none" stroke="#d5b46a" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>';
+ if(L>5)a+=t(60,126,'#ffb7c9',24)+'❀ ❀ ❀</text>';
+ if(L>7)a+='<path d="M36 10L32-14L48-3L60-20L72-3L88-14L84 10Q60 2 36 10Z" fill="#d5b46a" stroke="#fff0c9"/>';
+ if(L>9)a+=t(-1,70,g,26)+'❦</text>'+t(121,70,g,26)+'❦</text>';
+ if(L>11)a+=t(112,8,'#fff',22)+'✺</text>'+t(8,112,'#fff',22)+'✺</text>';
+ if(L>12)a+=t(60,69,g,30)+'♕</text>';
+ $('deco').innerHTML=a;
+}
+const isoOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const iso=()=>isoOf(new Date());
+function taskRow(k){const r=document.createElement('div');r.className='row';
+ r.innerHTML='<label><input type="checkbox"><span></span></label><button class="x">✕</button>';
+ const c=r.querySelector('input'),x=r.querySelector('button');
+ r.querySelector('span').textContent=k.n+(k.due?' ('+k.due.split('-').reverse().join('/')+')':'');
+ c.checked=!!k.done;x.setAttribute('aria-label','Remove '+k.n);
+ c.onchange=()=>{k.done=c.checked?iso():'';save();draw()};
+ x.onclick=()=>{if(!x.dataset.sure){x.dataset.sure=1;x.textContent='Sure?';return}s.tasks=s.tasks.filter(a=>a!==k);save();draw()};
+ return r}
+function drawTasks(){
+ s.tasks=s.tasks||[];const t=iso();
+ const all=[...s.tasks].sort((a,b)=>!!a.done-!!b.done||(a.due||'9').localeCompare(b.due||'9'));
+ $('tasks').replaceChildren(...all.map(taskRow));
+ if(!all.length)$('tasks').textContent='No tasks yet. Add your first one.';
+ const due=all.filter(k=>k.due&&(k.done?k.done===t:k.due<=t));
+ $('due').replaceChildren(...due.map(taskRow));
+ if(due.length){const h=document.createElement('h2');h.textContent='Due today';$('due').prepend(h)}
+ $('week').replaceChildren(...s.habits.map(h=>{const p=document.createElement('p');
+  p.textContent=[6,5,4,3,2,1,0].map(i=>(s.done[day(i)]||[]).includes(h.id)?'●':'○').join(' ')+'  '+h.n;return p}));
+}
+$('addtask').onsubmit=e=>{e.preventDefault();const v=$('task').value.trim();if(!v)return;
+ s.tasks.push({n:v,due:$('when').value,done:''});$('task').value='';$('when').value='';save();draw()};
+function drawProg(){
+ const H=s.habits,P=s.pearls,total=Object.keys(P).length;
+ let n=0;for(let i=P[day()]?0:1;P[day(i)];i++)n++;
+ let best=0,run=0,prev=0;
+ Object.keys(P).map(k=>{const [y,m,d]=k.split('-');return Date.UTC(y,m-1,d)/864e5}).sort((a,b)=>a-b).forEach(v=>{run=v===prev+1?run+1:1;prev=v;best=Math.max(best,run)});
+ const nt=(s.tasks||[]).filter(k=>k.done).length;
+ $('stats').replaceChildren(...[['Streak',n],['Best streak',best],['Pearls',total],['Tasks done',nt]].map(([a,b])=>{const d=document.createElement('div');d.className='stat';d.innerHTML='<b></b><span></span>';d.firstChild.textContent=b;d.lastChild.textContent=a;return d}));
+ const ticks=i=>H.filter(h=>(s.done[day(i)]||[]).includes(h.id)).length;
+ let sum=0,pw=0,top=null,tc=0;
+ for(let i=0;i<7;i++){sum+=ticks(i);if(P[day(i)])pw++}
+ H.forEach(h=>{const c=[0,1,2,3,4,5,6].filter(i=>(s.done[day(i)]||[]).includes(h.id)).length;if(c>tc){tc=c;top=h}});
+ const pct=H.length?Math.round(sum/(H.length*7)*100):0;
+ $('rep').textContent='This week you did '+pct+'% of your habits and earned '+pw+(pw===1?' pearl.':' pearls.')+(top?' Your strongest habit: '+top.n+'.':'')+(pct>=80?' Magnificent, Your Highness!':pct>=50?' Lovely progress.':' A new day is a new chance.');
+ $('bars').replaceChildren(...Array.from({length:14},(_,j)=>{const i=13-j,d=document.createElement('div'),b=document.createElement('i');
+  b.style.height=(H.length?ticks(i)/H.length*100:0)+'px';d.append(b,String(new Date(Date.now()-i*864e5).getDate()));return d}));
+ const mm=(s.mem||[]).length,cc=(s.cap||[]).length;
+ const B=[[total>=1,'First Pearl'],[total>=5,'Pearl Pin'],[total>=10,'Pearl Bracelet'],[total>=25,'Pearl Tiara'],[total>=50,'Pearl Necklace'],[total>=100,'Pearl Crown'],[mm>=10,'Memory Keeper'],[cc>=1,'Time Traveler']];
+ $('badges').replaceChildren(...B.map(([ok,name])=>{const d=document.createElement('div');d.className='stat';d.textContent=ok?'🏅 '+name:'🔒 ???';return d}));
+}
+const urls={};
+function shrink(f){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('Photo failed')),'image/jpeg',.8)};im.onerror=()=>rej(new Error('Cannot read this photo'));im.src=u})}
+async function up(blob){await fresh();const p=au.uid+'/'+Date.now()+'.jpg';const r=await fetch(SB+'/storage/v1/object/photos/'+p,{method:'POST',headers:{apikey:PK,Authorization:'Bearer '+au.access,'Content-Type':'image/jpeg'},body:blob});if(!r.ok)throw new Error('Upload failed. Is photo storage set up?');return p}
+async function pic(p,img){try{if(!urls[p]){await fresh();const r=await fetch(SB+'/storage/v1/object/authenticated/photos/'+p,{headers:{apikey:PK,Authorization:'Bearer '+au.access}});if(!r.ok)throw 0;urls[p]=URL.createObjectURL(await r.blob())}img.src=urls[p]}catch(e){img.alt='Photo unavailable'}}
+async function del(p){try{await fresh();await fetch(SB+'/storage/v1/object/photos/'+p,{method:'DELETE',headers:{apikey:PK,Authorization:'Bearer '+au.access}})}catch(e){}}
+const AREAS=['Religion','Health','Education','Growth','Appearance','Social','Money','Lifestyle'],LV={Y:'Yearly',M:'Monthly',W:'Weekly',D:'Daily'},openA=new Set();
+function rev(){s.rev=s.rev||{};const k=iso().slice(0,7);return s.rev[k]=s.rev[k]||{r:Array(8).fill(0),n:''}}
+function goalRow(g){const r=document.createElement('div');r.className='row';
+ r.innerHTML='<label><input type="checkbox"><span></span></label><button class="x">✕</button>';
+ const c=r.querySelector('input'),x=r.querySelector('button');
+ r.querySelector('span').textContent=LV[g.l]+': '+g.t;c.checked=!!g.done;x.setAttribute('aria-label','Remove goal');
+ c.onchange=()=>{g.done=c.checked?iso():'';save();draw()};
+ x.onclick=()=>{if(!x.dataset.sure){x.dataset.sure=1;x.textContent='Sure?';return}s.goals=s.goals.filter(a=>a!==g);save();draw()};return r}
+function drawGoals(){s.goals=s.goals||[];
+ if(!$('ga').options.length)AREAS.forEach((a,i)=>$('ga').add(new Option((i+1)+'. '+a,i)));
+ $('areas').replaceChildren(...AREAS.map((a,i)=>{const gs=s.goals.filter(g=>g.a===i).sort((p,q)=>!!p.done-!!q.done||'YMWD'.indexOf(p.l)-'YMWD'.indexOf(q.l));
+  const d=document.createElement('details'),sm=document.createElement('summary');d.className='area';
+  sm.textContent=(i+1)+'. '+a+'  ('+gs.filter(g=>g.done).length+'/'+gs.length+')';d.append(sm);
+  if(!gs.length){const p=document.createElement('p');p.textContent='No goals yet.';d.append(p)}
+  gs.forEach(g=>d.append(goalRow(g)));d.open=openA.has(i);d.ontoggle=()=>{d.open?openA.add(i):openA.delete(i)};return d}));
+ const cur=s.rev&&s.rev[iso().slice(0,7)]||{r:[],n:''};
+ $('rm').textContent='Rate each area for this month, from 1 to 5.';
+ $('rate').replaceChildren(...AREAS.map((a,i)=>{const d=document.createElement('div'),sp=document.createElement('span');d.className='rt';sp.textContent=a;d.append(sp);
+  for(let n=1;n<=5;n++){const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',cur.r[i]===n);b.setAttribute('aria-label',a+' '+n);b.onclick=()=>{rev().r[i]=n;save();draw()};d.append(b)}return d}));
+ if(document.activeElement!==$('rn'))$('rn').value=cur.n||''}
+$('addgoal').onsubmit=e=>{e.preventDefault();const t=$('gt').value.trim();if(!t)return;s.goals.push({a:+$('ga').value,l:$('gl').value,t,done:''});$('gt').value='';openA.add(+$('ga').value);save();draw()};
+$('rn').oninput=()=>{rev().n=$('rn').value;save()};
+let mood='😊';
+const fmt=k=>k.split('-').reverse().join('/');
+function item(text,remove,photo){const r=document.createElement('div');r.className='row';
+ r.innerHTML='<span class="t"></span><button class="x">✕</button>';r.firstChild.textContent=text;if(photo){const im=document.createElement('img');im.alt='Memory photo';r.firstChild.append(document.createElement('br'),im);pic(photo,im)}
+ const x=r.lastChild;x.setAttribute('aria-label','Remove');
+ x.onclick=()=>{if(!x.dataset.sure){x.dataset.sure=1;x.textContent='Sure?';return}remove();save();draw()};return r}
+function drawMem(){s.mem=s.mem||[];s.cap=s.cap||[];const t=iso(),n=new Date();n.setDate(n.getDate()+1);$('cd').min=isoOf(n);
+ $('moods').replaceChildren(...['😊','🥰','😐','😔','😤'].map(e=>{const b=document.createElement('button');b.type='button';b.textContent=e;b.setAttribute('aria-pressed',e===mood);b.onclick=()=>{mood=e;drawMem()};return b}));
+ $('mems').replaceChildren(...[...s.mem].reverse().map(k=>item(k.m+' '+fmt(k.d)+'\n'+k.t,()=>{s.mem=s.mem.filter(a=>a!==k);if(k.p)del(k.p)},k.p)));
+ $('caps').replaceChildren(...[...s.cap].sort((a,b)=>a.open.localeCompare(b.open)).map(k=>item(k.open<=t?'💌 Opened, written on '+fmt(k.made)+'\n'+k.t:'🔒 Sealed until '+fmt(k.open),()=>{s.cap=s.cap.filter(a=>a!==k)})))}
+$('addmem').onsubmit=async e=>{e.preventDefault();const v=$('mt').value.trim();if(!v)return;let p='';const f=$('mp').files[0];
+ if(f&&!au){$('ms').textContent='Sign in on the Me tab to add photos.';return}
+ try{if(f){$('ms').textContent='Saving photo...';p=await up(await shrink(f))}}catch(err){$('ms').textContent=err.message==='Failed to fetch'?'No connection.':err.message;return}
+ $('ms').textContent='';s.mem.push({d:iso(),m:mood,t:v,p});$('mt').value='';$('mp').value='';save();draw()};
+$('addcap').onsubmit=e=>{e.preventDefault();const v=$('ct').value.trim();if(!v||!$('cd').value)return;s.cap.push({made:iso(),open:$('cd').value,t:v});$('ct').value='';$('cd').value='';save();draw()};
+let today=day();
+setInterval(()=>{if(day()!==today){today=day();header()}},15000);
+$('add').onsubmit=e=>{e.preventDefault();const v=$('name').value.trim();if(!v)return;
+ s.habits.push({id:Date.now(),n:v});$('name').value='';mark();save();draw()};
+const tabs=[['Today','♕'],['Habits','✓'],['Goals','◈'],['Memories','♡'],['Progress','✦'],['Me','☺']];
+const notes={Habits:'Habits and tasks will live here. For now, add habits on Today.',Memories:'Photos, feelings and Time Capsule letters are coming.',Progress:'Charts and rewards are coming.',Me:'Your account and reminders are coming.'};
+tabs.forEach(([name,icon],i)=>{const b=document.createElement('button');b.innerHTML='<b aria-hidden="true">'+icon+'</b>'+name;
+ if(!i)b.setAttribute('aria-current','page');
+ b.onclick=()=>{document.querySelectorAll('nav button').forEach(a=>a.removeAttribute('aria-current'));b.setAttribute('aria-current','page');
+  $('today').hidden=name!=='Today';$('habits').hidden=name!=='Habits';$('me').hidden=name!=='Me';$('mem').hidden=name!=='Memories';$('prog').hidden=name!=='Progress';$('goals').hidden=name!=='Goals';$('soon').hidden=['Today','Habits','Goals','Me','Memories','Progress'].includes(name);$('title').textContent=name;$('note').textContent=notes[name]||'';scrollTo(0,0)};
+ document.querySelector('nav').append(b)});
+const header=()=>{const d=new Date(),h=d.getHours();$('hello').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', Your Highness';
+ $('date').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});draw()};
+header();meDraw();if(au)pull();document.addEventListener('visibilitychange',()=>{if(!document.hidden){header();pull()}});
+</script></body></html>
